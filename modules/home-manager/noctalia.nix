@@ -1,9 +1,10 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 {
-  imports = [
-    inputs.noctalia.homeModules.default
-  ];
-
+  # programs.noctalia now ships in home-manager itself (nix-community/home-manager
+  # modules/programs/noctalia/), so the standalone noctalia-dev/noctalia flake input
+  # is no longer needed -- its own module's `disabledModules` guard against
+  # home-manager's bundled one went stale after home-manager split that module into
+  # a directory, so keeping both imported collided on `programs.noctalia.checkConfig`.
   programs.noctalia = {
     enable = true;
     settings = {

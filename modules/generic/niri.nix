@@ -3,6 +3,7 @@
   config,
   pkgs,
   lib,
+  username,
   ...
 }:
 {
@@ -21,6 +22,13 @@
     # Fix services starting before niri-session
     systemd.user.services.xdg-desktop-portal = {
       after = [ "xdg-desktop-autostart.target" ];
+      # The portal's default PATH is only coreutils & co. GIO drops .desktop
+      # entries whose Exec binary isn't on PATH, so without this OpenURI sees
+      # no browser and shows "No Apps Available" for every link.
+      path = [
+        "/run/current-system/sw"
+        "/etc/profiles/per-user/${username}"
+      ];
     };
 
     systemd.user.services.xdg-desktop-portal-gtk = {

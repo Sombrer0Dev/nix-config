@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   # sound.enable = true;
   services.pulseaudio.enable = false;
@@ -7,7 +8,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.enable = true;
     extraConfig.pipewire."92-low-latency" = {
       "context.properties" = {
@@ -18,6 +18,10 @@
       };
     };
   };
+
+  # services.pipewire.jack.enable is deprecated (global LD_LIBRARY_PATH impurity).
+  # Run JACK clients through the wrapper instead: `pw-jack <app>`.
+  environment.systemPackages = [ pkgs.pipewire.jack ];
 
   services.udev.extraRules = ''
     KERNEL=="rtc0", GROUP="audio"

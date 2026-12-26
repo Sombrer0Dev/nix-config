@@ -124,7 +124,6 @@
       };
       spawn-at-startup = [
         { argv = [ "noctalia" ]; }
-        { argv = [ "Throne" ]; }
       ];
       hotkey-overlay = {
         skip-at-startup = true;
@@ -183,6 +182,84 @@
             }
           ];
           open-maximized = true;
+        }
+        {
+          matches = [
+            {
+              app-id = "^cairn$";
+            }
+          ];
+          open-floating = true;
+          open-focused = false;
+        }
+        # Wayland clients can't place themselves, and niri has no KWin-style
+        # "remember last position" for floating windows -- so each Cairn
+        # widget gets a fixed spot by title, or they'd all open centered.
+        # Titles come straight from Cairn's QML sources (src/cairn/ui/qml/).
+        # Starting layout, nudge x/y per block to taste:
+        {
+          matches = [ { title = ''r#"^Cairn · deck$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 20;
+            relative-to = "bottom-right";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · secrets$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 220;
+            relative-to = "bottom-right";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · adversaire$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 20;
+            relative-to = "top-left";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · main adverse$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 300;
+            relative-to = "top-left";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · compteurs$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 20;
+            relative-to = "top-right";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · chrono$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 200;
+            relative-to = "top-right";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · mes dégâts$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 20;
+            relative-to = "bottom-left";
+          };
+        }
+        {
+          matches = [ { title = ''r#"^Cairn · dégâts adverses$"#''; } ];
+          default-floating-position = {
+            x = 20;
+            y = 170;
+            relative-to = "bottom-left";
+          };
         }
         {
           geometry-corner-radius = {

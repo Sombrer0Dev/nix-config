@@ -32,7 +32,6 @@ in
     settings = {
       exec-once = [
         # "nm-applet"
-        "throne"
         "noctalia"
       ];
 

@@ -2,6 +2,9 @@
 {
   stylix = {
     enable = true;
+    # Stylix master still declares release 26.11 while nixpkgs/HM are on 27.05;
+    # drop this once Stylix bumps its release.
+    enableReleaseChecks = false;
     polarity = "dark";
 
     # Only theme what we've asked it to; everything else (GTK, QT, cursor,

@@ -28,6 +28,9 @@ let
     spotify
     sshfs
     bubblewrap
+    presenterm
+    antigravity-cli
+    antigravity-hub
     # steam-run
     # openvpn
     openssl
@@ -35,6 +38,7 @@ let
     gpu-screen-recorder
 
     telegram-desktop
+    discord
     obsidian
     # kotatogram-desktop
 
@@ -73,6 +77,9 @@ let
       # gimp
       jetbrains-toolbox
       prismlauncher
+      # AMD GPU monitoring
+      nvtop # GPU load/clocks/temps in a TUI
+      amdgpu_top # detailed AMD GPU: clocks, power, throttle status
     ];
     "laptop" = with pkgs; [
       wdisplays

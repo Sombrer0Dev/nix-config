@@ -1,4 +1,11 @@
-{ config, ... }:
+{ config, pkgs, ... }:
+let
+  # GUI password prompt for sudo when there's no TTY (e.g. Claude Code's Bash
+  # tool). sudo falls back to SUDO_ASKPASS automatically if no terminal exists.
+  sudoAskpass = pkgs.writeShellScript "sudo-askpass" ''
+    exec ${pkgs.zenity}/bin/zenity --password --title="sudo" "$@"
+  '';
+in
 {
   news.display = "show";
 
@@ -15,6 +22,7 @@
       EDITOR = "nvim";
       VISUAL = "nvim";
       QT_XCB_GL_INTEGRATION = "none"; # kde-connect
+      SUDO_ASKPASS = "${sudoAskpass}";
       NIXPKGS_ALLOW_UNFREE = "1";
       NIXPKGS_ALLOW_INSECURE = "1";
       BAT_THEME = "cyberdream";
