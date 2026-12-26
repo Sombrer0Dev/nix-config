@@ -34,6 +34,14 @@
       imports = [
         inputs.nix-index-database.homeModules.default
         { programs.nix-index-database.comma.enable = true; }
+        # Lutris is a flatpak: without this, picking a folder on /data hands it a
+        # /run/user/*/doc portal path, where Wine prefix creation fails.
+        {
+          home.file.".local/share/flatpak/overrides/net.lutris.Lutris".text = ''
+            [Context]
+            filesystems=/data/Lutris
+          '';
+        }
         inputs.stylix.homeModules.stylix
 
         ../home-manager/nvim.nix
