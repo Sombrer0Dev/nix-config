@@ -83,7 +83,8 @@ in
       };
       windowrule = [
         "match:fullscreen 1, border_color rgb(EE5396)"
-        "match:class org.gnome.Nautilus, float 1"
+        "match:class org.gnome.Nautilus, float 1, size (monitor_w*0.45) (monitor_h*0.5), center 1"
+        "match:class ^zen.*, match:title .*Little Zen$, float 1, size (monitor_w*0.45) (monitor_h*0.6), center 1"
       ];
 
       bind =

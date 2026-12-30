@@ -148,27 +148,25 @@
         {
           matches = [
             {
-              app-id = "steam";
+              app-id = ''^org\.gnome\.Nautilus$'';
             }
           ];
           open-floating = true;
-        }
-        {
-          matches = [
-            {
-              app-id = "org.gnome.Nautilu";
-            }
-          ];
-          open-floating = true;
+          # Both width and height must be set: GTK4 ignores xdg_toplevel.configure
+          # when either dimension is 0 and falls back to Nautilus's saved dconf size.
+          default-column-width.proportion = 0.35;
+          default-window-height.proportion = 0.5;
           opacity = 0.95;
         }
         {
           matches = [
             {
               app-id = "steam";
-              title = ''r#"^notificationtoasts_\d+_desktop$"#'';
+              title = ''^notificationtoasts_\d+_desktop$'';
             }
           ];
+          open-floating = true;
+          open-focused = false;
           default-floating-position = {
             x = 10;
             y = 10;
@@ -182,6 +180,30 @@
             }
           ];
           open-maximized = true;
+        }
+        {
+          matches = [
+            {
+              app-id = "^zen";
+            }
+          ];
+          excludes = [
+            {
+              title = "Little Zen$";
+            }
+          ];
+          open-maximized = true;
+        }
+        {
+          matches = [
+            {
+              app-id = "^zen";
+              title = "Little Zen$";
+            }
+          ];
+          open-floating = true;
+          default-column-width.proportion = 0.45;
+          default-window-height.proportion = 0.6;
         }
         {
           matches = [
