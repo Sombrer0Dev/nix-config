@@ -16,7 +16,6 @@
     "root"
     username
   ];
-  hyprland.enable = true;
   gnome.enable = true;
   cosmic.enable = false;
   networking.hostName = "laptop";
@@ -41,7 +40,6 @@
         ../home-manager/browser.nix
         ../home-manager/dconf.nix
         ../home-manager/git.nix
-        ../home-manager/hyprland.nix
         ../home-manager/shell.nix
         ../home-manager/theme.nix
         ../home-manager/stylix.nix
@@ -51,9 +49,6 @@
         ../generic/home.nix
 
         ../home-manager/work.nix
-      ]
-      ++ [
-        ./hyprland.nix
       ];
     };
   };

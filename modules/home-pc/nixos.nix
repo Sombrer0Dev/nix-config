@@ -15,7 +15,6 @@
     "root"
     username
   ];
-  hyprland.enable = false;
   niri.enable = true;
   gnome.enable = true;
 

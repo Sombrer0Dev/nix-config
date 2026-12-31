@@ -37,7 +37,6 @@
       # niri loads Mesa from /run/opengl-driver, so both must share a glibc.
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland.url = "github:hyprwm/Hyprland";
 
     # Editors
     nix-vscode-extensions = {
@@ -96,7 +95,6 @@
         # DE
         ./modules/generic/cosmic.nix
         ./modules/generic/niri.nix
-        ./modules/generic/hyprland.nix
         inputs.nix-index-database.nixosModules.default
       ];
       # CACHE
