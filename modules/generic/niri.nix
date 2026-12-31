@@ -15,7 +15,21 @@
   config = lib.mkIf config.niri.enable {
     programs.niri = {
       enable = true;
-      package = pkgs.niri;
+      # nixpkgs' recipe with niri's main branch: niri-flake's recipe still asks
+      # for libdisplay-info_0_2, which nixpkgs removed.
+      package = pkgs.niri.overrideAttrs (old: {
+        version = "unstable-${inputs.niri.inputs.niri-unstable.shortRev}";
+        src = inputs.niri.inputs.niri-unstable;
+        cargoDeps = pkgs.rustPlatform.importCargoLock {
+          lockFile = "${inputs.niri.inputs.niri-unstable}/Cargo.lock";
+          allowBuiltinFetchGit = true;
+        };
+        env = old.env // {
+          NIRI_BUILD_COMMIT = inputs.niri.inputs.niri-unstable.shortRev;
+        };
+        # The version check expects the release number.
+        doInstallCheck = false;
+      });
     };
     systemd.user.services.niri-flake-polkit.enable = false;
 
@@ -33,10 +47,18 @@
 
     systemd.user.services.xdg-desktop-portal-gtk = {
       after = [ "xdg-desktop-autostart.target" ];
+      path = [
+        "/run/current-system/sw"
+        "/etc/profiles/per-user/${username}"
+      ];
     };
 
     systemd.user.services.xdg-desktop-portal-gnome = {
       after = [ "xdg-desktop-autostart.target" ];
+      path = [
+        "/run/current-system/sw"
+        "/etc/profiles/per-user/${username}"
+      ];
     };
 
     systemd.user.services.niri-flake-polkit = {

@@ -21,6 +21,14 @@
       "application/pdf" = "zen-beta.desktop";
       "application/json" = "zen-beta.desktop";
     };
+    # zen-beta.desktop does not list application/pdf (or json/xpinstall) in its
+    # MimeType=, so without Added Associations GIO/xdg-desktop-portal omit Zen
+    # from registered/recommended handlers for PDF files.
+    associations.added = {
+      "application/pdf" = "zen-beta.desktop";
+      "application/json" = "zen-beta.desktop";
+      "application/x-xpinstall" = "zen-beta.desktop";
+    };
   };
 
   xdg.desktopEntries."gnome-control-center" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {

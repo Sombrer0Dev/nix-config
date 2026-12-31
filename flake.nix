@@ -31,6 +31,11 @@
 
     niri = {
       url = "github:sodiboo/niri-flake";
+      # niri-flake lags behind; Discord push-to-talk needs niri
+      # newer than 26.04 (GlobalShortcuts, niri PR #4744).
+      inputs.niri-unstable.url = "github:niri-wm/niri";
+      # niri loads Mesa from /run/opengl-driver, so both must share a glibc.
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprland.url = "github:hyprwm/Hyprland";
 
