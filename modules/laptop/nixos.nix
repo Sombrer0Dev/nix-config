@@ -47,8 +47,6 @@
         ../home-manager/tmux.nix
         ../home-manager/claude-code.nix
         ../generic/home.nix
-
-        ../home-manager/work.nix
       ];
     };
   };

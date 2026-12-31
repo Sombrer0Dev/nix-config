@@ -61,8 +61,6 @@
         ../home-manager/claude-code.nix
         ../generic/home.nix
 
-        ../home-manager/work.nix
-
         # Basic modules
         ../home-manager/packages.nix
       ]

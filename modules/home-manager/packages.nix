@@ -29,8 +29,7 @@ let
     sshfs
     bubblewrap
     presenterm
-    antigravity-cli
-    antigravity-hub
+    opencode
     # steam-run
     # openvpn
     openssl
@@ -39,7 +38,6 @@ let
 
     telegram-desktop
     discord
-    obsidian
     # kotatogram-desktop
 
     trash-cli
@@ -75,7 +73,6 @@ let
     "home-pc" = with pkgs; [
       # postman
       # gimp
-      jetbrains-toolbox
       prismlauncher
       # AMD GPU monitoring
       nvtop # GPU load/clocks/temps in a TUI
@@ -84,7 +81,6 @@ let
     "laptop" = with pkgs; [
       wdisplays
       # prismlauncher
-      jetbrains-toolbox
     ];
   };
   perHost = hostPackages.${hostname} or [ ];

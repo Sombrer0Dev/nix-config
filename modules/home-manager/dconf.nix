@@ -119,11 +119,10 @@ with lib.hm.gvariant;
 
     "org/gnome/shell" = {
       favorite-apps = [
-        "firefox.desktop"
+        "zen-beta.desktop"
         "com.mitchellh.ghostty.desktop"
         "org.telegram.desktop"
         "org.gnome.Nautilus.desktop"
-        "Mattermost.desktop"
         "org.gnome.Software.desktop"
       ];
     };

@@ -39,10 +39,6 @@
     };
 
     # Editors
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     nvim-config = {
       url = "github:sombrer0dev/nvim";
@@ -90,7 +86,6 @@
         ./modules/generic/gnome.nix
         ./modules/generic/locale.nix
         ./modules/generic/nautilus.nix
-        ./modules/generic/vless.nix
 
         # DE
         ./modules/generic/cosmic.nix
@@ -130,7 +125,6 @@
             {
               services.xserver.videoDrivers = [ "amdgpu" ];
               nixpkgs.overlays = [
-                inputs.nix-vscode-extensions.overlays.default
                 # add any other overlays you need
               ];
             }

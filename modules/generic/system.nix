@@ -33,6 +33,9 @@
       "flakes"
     ];
     auto-optimise-store = true;
+    # Collect garbage mid-build once /nix runs low, until 30 GiB are free.
+    min-free = 10 * 1024 * 1024 * 1024;
+    max-free = 30 * 1024 * 1024 * 1024;
   };
   # garbage collection
   nix.gc = {
@@ -96,9 +99,6 @@
     clang
     clang-tools
     lldb
-
-    # pycharm
-    # jetbrains.pycharm-community
 
     # office
     # libreoffice-qt

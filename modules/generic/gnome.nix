@@ -42,6 +42,7 @@
           evince # document viewer
           gnome-characters
           totem # video player
+          showtime # video player
           tali # poker game
           iagno # go game
           hitori # sudoku game
